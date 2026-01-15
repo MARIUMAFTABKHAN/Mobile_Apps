@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp_Billing.HeaderView"
+    
+    Padding="10">
+
+    <!-- Apply LinearGradientBrush as Background -->
+    <ContentView.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#b3e5fc" Offset="0.0" />
+            <GradientStop Color="#1565c0" Offset="2.0" />
+        </LinearGradientBrush>
+    </ContentView.Background>
+
+    
+    <Grid ColumnDefinitions="Auto,*" VerticalOptions="Center" HorizontalOptions="FillAndExpand" HeightRequest="100">
+
+        <Image Source="logo.png"
+               WidthRequest="200"
+               HeightRequest="250"
+               Aspect="AspectFit"
+               VerticalOptions="Center"
+               HorizontalOptions="Center" />
+
+        <Label Text="Ad Booking &amp; Monitoring System"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="Black"
+               VerticalOptions="Center"
+               HorizontalOptions="Start"
+               Margin="10,0,0,0"
+               Grid.Column="1" />
+
+    </Grid>
+</ContentView>

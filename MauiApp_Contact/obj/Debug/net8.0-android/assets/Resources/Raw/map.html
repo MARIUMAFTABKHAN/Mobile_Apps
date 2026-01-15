@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Map View</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        html, body, #map {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD12KWCfJdVVjJx37hedrwFKlNPS2DoxxQ"></script>
+    <script>
+        function loadMap(lat, lng) {
+            var location = { lat: parseFloat(lat), lng: parseFloat(lng) };
+            var map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 15,
+                center: location
+            });
+
+            new google.maps.Marker({
+                position: location,
+                map: map,
+                title: "Custom Marker",
+                icon: {
+                    url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...", // your base64 logo
+                    scaledSize: new google.maps.Size(40, 40)
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <div id="map"></div>
+    <p style="color:red;">Map loading test...</p>
+
+</body>
+</html>

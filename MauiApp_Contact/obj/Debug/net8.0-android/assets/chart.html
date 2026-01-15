@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Revenue Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #8FCCE1;
+            font-family: sans-serif;
+        }
+        .card {
+            background-color: #8FCCE1;
+            margin: 15px auto;
+            padding: 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 95%;
+            max-width: 800px;
+        }
+
+        .card-header {
+            background-color: #28348F;
+            color: white;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 1px solid #444;
+            text-align: center;
+        }
+
+        #chart-container {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            background-color: transparent;
+        }
+
+        canvas {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+            aspect-ratio: 16 / 9;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 2px;
+            background-color: transparent;
+        }
+
+        .controls button {
+            padding: 5px 5px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #1f2e4a;
+            color: white;
+            width: 50%;
+            max-width: 300px;
+            cursor: pointer;
+        }
+
+        .controls button:hover {
+            background-color: #324c7a;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">📊 Revenue Trends (in Millions)</div>
+        <div id="chart-container">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="switchChart()">Switch Chart</button>
+    </div>
+
+    <script>
+        let chartType = 'line';
+        let chartInstance;
+
+        function createChart(data) {
+            const labels = data.map(e => e.publication_Date.split('T')[0]);
+
+            const expressData = data.map(e => e.exp);
+            const sindhData = data.map(e => e.se);
+            const tribuneData = data.map(e => e.et);
+
+            const ctx = document.getElementById("revenueChart").getContext("2d");
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: chartType,
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'EXP',
+                            data: expressData,
+                            borderColor: '#1d282e',
+                            borderWidth: 2,
+                            backgroundColor: 'rgba(69, 69, 105, 0.29)',
+                            fill: chartType === 'line',
+                            tension: 0.3
+                        },
+                        {
+                            label: 'SE',
+                            data: sindhData,
+                            borderColor: 'PaleVioletRed',
+                            borderWidth: 2,
+                            backgroundColor: 'rgba(255, 105, 180, 0.3)',
+                            fill: chartType === 'line',
+                            tension: 0.3
+                        },
+                        {
+                            label: 'ET',
+                            data: tribuneData,
+                            borderColor: 'CornflowerBlue',
+                            borderWidth:2,
+                            backgroundColor: 'rgba(147,204,234,0.8)',
+                            fill: chartType === 'line',
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    events: ['mousemove', 'mouseout', 'click', 'touchstart', 'touchmove'],
+                    animation: {
+                        duration: 0
+                    },
+                    hover: {
+                        animationDuration: 0
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: true
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                        tooltip: {
+                            enabled: true,
+                            mode: 'nearest',
+                            intersect: true,
+                            callbacks: {
+                                label: function (ctx) {
+                                    let label = ctx.dataset.label || '';
+                                    let value = ctx.raw;
+                                    return `${label}: ${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                font: { size: 12 },
+                                maxRotation: 45,
+                                minRotation: 45,
+                                autoSkip: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function (value) {
+                                    return (value / 1_000_000).toFixed(1) + 'M';
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Revenue (in Millions)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function switchChart() {
+            chartType = chartType === 'line' ? 'bar' : 'line';
+            createChart(window.chartData);
+        }
+
+        //function downloadChart() {
+        //    const link = document.createElement('a');
+        //    link.href = chartInstance.toBase64Image();
+        //    link.download = `revenue_chart_${chartType}.png`;
+        //    link.click();
+        //}
+
+        // Load data from URL param
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const rawData = JSON.parse(decodeURIComponent(urlParams.get("data")));
+            window.chartData = rawData;
+            createChart(rawData);
+        });
+    </script>
+</body>
+</html>

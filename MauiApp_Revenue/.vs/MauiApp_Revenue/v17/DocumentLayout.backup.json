@@ -1,0 +1,119 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\APIandMobApp\\MauiApp_Revenue\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|d:\\apiandmobapp\\mauiapp_revenue\\billingpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|solutionrelative:billingpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|d:\\apiandmobapp\\mauiapp_revenue\\contactpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|solutionrelative:contactpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|d:\\apiandmobapp\\mauiapp_revenue\\ctspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|solutionrelative:ctspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|d:\\apiandmobapp\\mauiapp_revenue\\ctspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|solutionrelative:ctspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|d:\\apiandmobapp\\mauiapp_revenue\\contactpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|solutionrelative:contactpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|d:\\apiandmobapp\\mauiapp_revenue\\billingpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56EB442C-8B36-40DC-AA4C-9AD1694B09BD}|MauiApp_Revenue.csproj|solutionrelative:billingpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CTSPage.xaml.cs",
+              "DocumentMoniker": "D:\\APIandMobApp\\MauiApp_Revenue\\CTSPage.xaml.cs",
+              "RelativeDocumentMoniker": "CTSPage.xaml.cs",
+              "ToolTip": "D:\\APIandMobApp\\MauiApp_Revenue\\CTSPage.xaml.cs",
+              "RelativeToolTip": "CTSPage.xaml.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAqwDEAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T10:41:25.077Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CTSPage.xaml",
+              "DocumentMoniker": "D:\\APIandMobApp\\MauiApp_Revenue\\CTSPage.xaml",
+              "RelativeDocumentMoniker": "CTSPage.xaml",
+              "ToolTip": "D:\\APIandMobApp\\MauiApp_Revenue\\CTSPage.xaml",
+              "RelativeToolTip": "CTSPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T10:28:37.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ContactPage.xaml.cs",
+              "DocumentMoniker": "D:\\APIandMobApp\\MauiApp_Revenue\\ContactPage.xaml.cs",
+              "RelativeDocumentMoniker": "ContactPage.xaml.cs",
+              "ToolTip": "D:\\APIandMobApp\\MauiApp_Revenue\\ContactPage.xaml.cs",
+              "RelativeToolTip": "ContactPage.xaml.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAACcAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T10:33:15.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ContactPage.xaml",
+              "DocumentMoniker": "D:\\APIandMobApp\\MauiApp_Revenue\\ContactPage.xaml",
+              "RelativeDocumentMoniker": "ContactPage.xaml",
+              "ToolTip": "D:\\APIandMobApp\\MauiApp_Revenue\\ContactPage.xaml",
+              "RelativeToolTip": "ContactPage.xaml",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAowGkAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T10:23:40.996Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BillingPage.xaml.cs",
+              "DocumentMoniker": "D:\\APIandMobApp\\MauiApp_Revenue\\BillingPage.xaml.cs",
+              "RelativeDocumentMoniker": "BillingPage.xaml.cs",
+              "ToolTip": "D:\\APIandMobApp\\MauiApp_Revenue\\BillingPage.xaml.cs",
+              "RelativeToolTip": "BillingPage.xaml.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAqwCkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T07:41:42.711Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BillingPage.xaml",
+              "DocumentMoniker": "D:\\APIandMobApp\\MauiApp_Revenue\\BillingPage.xaml",
+              "RelativeDocumentMoniker": "BillingPage.xaml",
+              "ToolTip": "D:\\APIandMobApp\\MauiApp_Revenue\\BillingPage.xaml",
+              "RelativeToolTip": "BillingPage.xaml",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAuwIMAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T07:39:22.708Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+D:\APIandMobApp\MauiApp_Billing\bin\Release\net8.0-android\publish\com.companyname.mauiappbilling-Signed.apk
+D:\APIandMobApp\MauiApp_Billing\bin\Release\net8.0-android\publish\com.companyname.mauiappbilling.apk
+D:\APIandMobApp\MauiApp_Billing\bin\Release\net8.0-android\publish\_Microsoft.Android.Resource.Designer.dll

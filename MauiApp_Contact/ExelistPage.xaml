@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Contact.ExelistPage"
+             xmlns:local="clr-namespace:MauiApp_Contact">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#8FCCE1" Offset="0.0" />
+            <GradientStop Color="#1B90C1" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Content>
+        <AbsoluteLayout AbsoluteLayout.LayoutBounds="0,0,1,1"
+                        AbsoluteLayout.LayoutFlags="All">
+
+            <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
+                  AbsoluteLayout.LayoutFlags="All"
+                  RowDefinitions="Auto,*,Auto">
+
+
+                <Grid Grid.Row="0" 
+                    BackgroundColor="#1B90C1"
+                    ColumnDefinitions="*,Auto"
+                    HeightRequest="60"
+                    Padding="15,0">
+
+                    <Label Text="Executives List"
+                            FontSize="20"
+                            TextColor="White"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start"/>
+                    <Button Text="☰"
+                            FontSize="20"
+                            HorizontalOptions="End"
+                            Clicked="ToggleDrawer_Clicked" 
+                            BackgroundColor="AliceBlue"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Grid.Column="1"/>
+
+                </Grid>
+
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout Padding="15,10" Spacing="10">
+                        <HorizontalStackLayout Spacing="5" HeightRequest="50">
+                                <Entry x:Name="SearchEntry"
+                                        Placeholder="Search by name..."
+                                        TextColor="Black"
+                                        BackgroundColor="White"
+                                        WidthRequest="200"
+                                        HeightRequest="40"/>
+
+                                <Button Text="Search"
+                                            Clicked="OnSearchClicked"
+                                            BackgroundColor="#2196F3"
+                                            TextColor="White"
+                                            HeightRequest="40"
+                                            CornerRadius="10"/>
+
+                                <Button Text="Clear"
+                                            Clicked="OnClearSearch"
+                                            BackgroundColor="#E53935"
+                                            TextColor="White"
+                                            HeightRequest="40"
+                                            CornerRadius="10"/>
+                         </HorizontalStackLayout>
+                            <CollectionView x:Name="ListCards"
+                                            ItemsSource="{Binding FilteredListData}"
+                                            Margin="15,5"
+                                            VerticalOptions="FillAndExpand">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame CornerRadius="12"
+                                                Margin="0,5"
+                                                BackgroundColor="White"
+                                                HasShadow="True"
+                                                Padding="15">
+                                                <!-- Tappable UserName -->
+                                                <Label Text="{Binding UserName}"
+                                                        FontSize="18"
+                                                        TextColor="Black"
+                                                        FontAttributes="Bold"
+                                                        HorizontalOptions="Start">
+                                                    <Label.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.UserTappedCommand}"
+                                                            CommandParameter="{Binding UserId}" />
+                                                    </Label.GestureRecognizers>
+                                                </Label>
+
+                                            </Frame>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+
+
+                </ScrollView>
+
+
+            </Grid>
+            <local:HomeDrawerView x:Name="DrawerView"
+                                  BackgroundColor="White"
+                                  WidthRequest="300"
+                                  IsVisible="False"
+                                  TranslationX="300" 
+                                  AbsoluteLayout.LayoutBounds="1,0,AutoSize,1"
+                                  AbsoluteLayout.LayoutFlags="PositionProportional,HeightProportional"
+                                  HorizontalOptions="End"
+                                  VerticalOptions="FillAndExpand"/>
+        </AbsoluteLayout>
+
+    </ContentPage.Content>
+
+</ContentPage>

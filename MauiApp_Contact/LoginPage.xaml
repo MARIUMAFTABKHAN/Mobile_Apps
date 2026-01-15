@@ -1,0 +1,93 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Contact.LoginPage"
+
+             Padding="0" BackgroundColor="White"
+             xmlns:local="clr-namespace:MauiApp_Contact.Drawables">
+
+    <!--<ContentPage.Background>
+        --><!-- Gradient Background --><!--
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#8FCCE1" Offset="0.0" />
+            --><!-- Light purple --><!--
+            <GradientStop Color="#23517D" Offset="1.0" />
+            --><!-- Deep purple --><!--
+        </LinearGradientBrush>
+    </ContentPage.Background>-->
+
+
+    <Grid RowDefinitions="200,*">
+        <!-- V-shape Header using GraphicsView -->
+        <GraphicsView x:Name="VCardGraphics"
+              HeightRequest="200"
+              Grid.Row="0" />
+
+        <!-- Logo over V-shape -->
+        <Image Source="logo.png"
+           HeightRequest="120"
+           WidthRequest="120"
+           HorizontalOptions="Center"
+           VerticalOptions="Start"
+           Margin="0,60,0,0"
+           Grid.Row="0"/>
+
+        <!-- Login Form -->
+        <Frame Grid.Row="1"
+            CornerRadius="40"
+            BackgroundColor="White"
+            Margin="10,40,10,90"
+            Padding="25"
+            HasShadow="True">
+            
+            <VerticalStackLayout Spacing="20">
+
+                <Label Text="Welcome!"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="Black"/>
+                <Label Text="Log in to continue"
+                   FontSize="14"
+                   TextColor="Gray"/>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Image Source="username.png" WidthRequest="24" HeightRequest="24"/>
+                    <Entry x:Name="UsernameEntry"
+                       Placeholder="UserName"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"
+                       HorizontalOptions="FillAndExpand" WidthRequest="300"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Image Source="password.png" WidthRequest="24" HeightRequest="24"/>
+                    <Entry x:Name="PasswordEntry"
+                       Placeholder="Password"
+                       IsPassword="True"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"
+                       HorizontalOptions="FillAndExpand" WidthRequest="300"/>
+                </HorizontalStackLayout>
+
+                <Button Text="Login"
+                    BackgroundColor="#1B90C1"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="45"
+                    Clicked="Button_Clicked"/>
+
+                <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="#1B90C1"/>
+                <Label x:Name="MessageLabel"
+                   FontSize="12"
+                   TextColor="Red"
+                   HorizontalOptions="Center"
+                   IsVisible="False"/>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+
+
+</ContentPage>

@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pie Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        canvas {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Prevent legend wrapping */
+        .chartjs-legend li {
+            white-space: nowrap !important;
+        }
+
+    </style>
+</head>
+<body>
+    <canvas id="pieChart"></canvas>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const express = parseFloat(urlParams.get("express") || "0");
+            const sindhExpress = parseFloat(urlParams.get("sindhexpress") || "0");
+            const expressTribune = parseFloat(urlParams.get("exptribune") || "0");
+
+            const ctx = document.getElementById("pieChart").getContext("2d");
+            new Chart(ctx, {
+                type: "pie",
+                data: {
+                    labels: ["Express", "Sindh Express", "Express Tribune"],
+                    datasets: [{
+                        data: [express, sindhExpress, expressTribune],
+                        backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                boxWidth: 30,
+                                font: {
+                                    size: 10
+                                },
+                                padding: 5
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

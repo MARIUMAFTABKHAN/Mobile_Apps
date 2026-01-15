@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp_Billing.AdBooking"
+    BackgroundColor="White"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="200"/>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header / Top Arc -->
+        <Grid Grid.Row="0">
+            <Ellipse
+                Fill="RoyalBlue"
+                WidthRequest="400"
+                HeightRequest="400"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                Margin="-200,-200,0,0" />
+
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- Ad Booking Label (unchanged) -->
+                <Label Text="Ad Booking"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Margin="30,70,0,0"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Start" />
+
+                <StackLayout Grid.Column="1"
+                             VerticalOptions="Start"
+                             HorizontalOptions="End"
+                             Margin="0,10,10,0"
+                             Spacing="1">  
+
+                    <Button x:Name="NavToggleButton"
+                            Text="☰" 
+                            FontSize="24"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            Clicked="ToggleNavbar_Clicked"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            CornerRadius="10" />
+
+                    <!-- Hidden Navbar -->
+                    <StackLayout x:Name="RightNavbar"
+                                 IsVisible="False"
+                                 BackgroundColor="White"
+                                 Padding="2"
+                                 Spacing="3"
+                                 WidthRequest="160"
+                                 HorizontalOptions="End">
+                        <Button Text="Dashboard"
+                                Clicked="OnDashClicked"
+                                BackgroundColor="RoyalBlue"
+                                TextColor="White"
+                                CornerRadius="20" 
+                                FontSize="10"
+                                FontAttributes="Bold"/>
+                        
+                        <Button Text="Verification Report"
+                                Clicked="OnVerificationClicked"
+                                BackgroundColor="RoyalBlue"
+                                TextColor="White"
+                                CornerRadius="20" 
+                                FontSize="10"
+                                FontAttributes="Bold"/>
+                        
+                        <Button Text="Add Client"
+                                Clicked="OnClientClicked"
+                                BackgroundColor="RoyalBlue"
+                                TextColor="White"
+                                CornerRadius="20" 
+                                FontSize="10"
+                                FontAttributes="Bold"/>
+                        
+                        <Button Text="Add Agency"
+                                BackgroundColor="RoyalBlue"
+                                Clicked="OnAgencyClicked"
+                                TextColor="White"
+                                CornerRadius="20" 
+                                FontSize="10"
+                                FontAttributes="Bold"/>
+
+                        
+                        
+                    </StackLayout>
+                </StackLayout>
+            </Grid>
+            
+            <!--<Label Text="Ad Booking"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="White"
+               Margin="30,70,0,0"
+               HorizontalOptions="Start" />-->
+        </Grid>
+
+        <!--<Button Text="Verification Report"
+            Clicked="OnVerificationClicked"
+            BackgroundColor="#0D1B2A"
+            TextColor="White"
+            FontSize="14"
+            CornerRadius="20"
+            Padding="10,5"
+            WidthRequest="150"
+            HeightRequest="60"
+            HorizontalOptions="End"
+            VerticalOptions="Start"
+            Margin="0,40,15,0" />-->
+        <!-- top, right padding for placement -->
+
+        <!-- Form Area -->
+        <ScrollView Grid.Row="1">
+            <Frame BackgroundColor="#0D1B2A"
+               CornerRadius="40"
+               Padding="25"
+               Margin="0,0,0,0"
+               HasShadow="False">
+
+                <VerticalStackLayout Spacing="20">
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <CheckBox x:Name="IsConfirmedCheckBox" Color="White"/>
+                        <Label Text="Is Confirmed" 
+                                   VerticalOptions="Center"
+                                   FontSize="16"
+                                   TextColor="White"/>
+                    </HorizontalStackLayout>
+                    
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Booking Date" TextColor="White" FontAttributes="Bold"/>
+                            <DatePicker x:Name="BookingDatePicker"
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    HorizontalOptions="FillAndExpand" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Station" TextColor="White" FontAttributes="Bold" />
+                            <Picker x:Name="BaseStation"
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    HorizontalOptions="FillAndExpand" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Publication" TextColor="White" FontAttributes="Bold"/>
+                            <Picker x:Name="Pub"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    BackgroundColor="#1B263B"
+                                    HorizontalOptions="FillAndExpand" />        
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="SubCategories" TextColor="White" FontAttributes="Bold"/>
+                            <Picker x:Name="Subcat"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    BackgroundColor="#1B263B"
+                                    HorizontalOptions="FillAndExpand" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Client" TextColor="White" FontAttributes="Bold"/>
+                            <SearchBar x:Name="ClientEntry"
+                                    Placeholder="Type client name here..."
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    PlaceholderColor="LightGray"
+                                    HeightRequest="40" 
+                                   WidthRequest="350"
+                                   HorizontalOptions="FillAndExpand"
+                                   TextChanged="OnClientTextChanged" 
+                                   SearchButtonPressed="ClientEntry_SearchButtonPressed"    
+                                       />
+                            <CollectionView x:Name="ClientSuggestions"
+                                            IsVisible="False"
+                                            HeightRequest="200"
+                                            SelectionMode="Single"
+                                            HorizontalOptions="FillAndExpand"
+                                            BackgroundColor="#0D1B2A"
+                                            SelectionChanged="ClientSuggestions_SelectionChanged">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="10">
+                                            <Label Text="{Binding ClientName}" TextColor="White" Padding="10"/>
+                                            <!--<Grid.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnClientTapped"/>
+                                            </Grid.GestureRecognizers>-->
+                                        </Grid>
+                                        
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <!-- Agency -->
+                    <HorizontalStackLayout>
+                        <VerticalStackLayout>
+                            <Label Text="Agency" TextColor="White" FontAttributes="Bold"/>
+                            <SearchBar x:Name="AgencyEntry"
+                                   Placeholder="Type Agency name here..."
+                                   BackgroundColor="#1B263B"
+                                   TextColor="White"
+                                   PlaceholderColor="LightGray"
+                                   HeightRequest="40" 
+                                   WidthRequest="350"
+                                   HorizontalOptions="FillAndExpand" 
+                                   TextChanged="OnAgencyTextChanged" 
+                                   SearchButtonPressed="AgencySearchBar_SearchButtonPressed"
+                                   />
+                            <CollectionView x:Name="AgencySuggestions" 
+                                            IsVisible="False" HeightRequest="200" 
+                                            SelectionMode="Single" 
+                                            SelectionChanged="AgencySuggestions_SelectionChanged" 
+                                            BackgroundColor="#0D1B2A"
+                                            HorizontalOptions="FillAndExpand">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="10">
+                                            <Label Text="{Binding AgencyName}" TextColor="White" Padding="10"/>
+                                            <!--<Grid.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnAgencyTapped" />
+                                            </Grid.GestureRecognizers>-->
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Caption" TextColor="White" FontAttributes="Bold"/>
+                            <Editor x:Name="Caption"
+                                    Placeholder="Write Caption here..."
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    AutoSize="TextChanges"
+                                    HeightRequest="40"
+                                    WidthRequest="350"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="RO #" TextColor="White" FontAttributes="Bold"/>
+                            <Editor x:Name="RO"
+                                    Placeholder="Write RO # here..."
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    AutoSize="TextChanges"
+                                    HeightRequest="40" 
+                                    WidthRequest="350"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <!-- Remarks -->
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Remarks" TextColor="White" FontAttributes="Bold"/>
+                            <Editor x:Name="RemarksEditor"
+                                    Placeholder="Write Remarks here..."
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    AutoSize="TextChanges"
+                                    HeightRequest="40" 
+                                    WidthRequest="350"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <!--ddlCM-->
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="CM" TextColor="White" FontAttributes="Bold" />
+                            <Picker x:Name="ddlCM"
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    HorizontalOptions="FillAndExpand" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="COL" TextColor="White" FontAttributes="Bold" />
+                            <Picker x:Name="ddlcol"
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    HorizontalOptions="FillAndExpand" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Color" TextColor="White" FontAttributes="Bold" />
+                            <Picker x:Name="ddlcolor"
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    HorizontalOptions="FillAndExpand" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Material" TextColor="White" FontAttributes="Bold" />
+                            <Picker x:Name="ddlmaterial"
+                                    BackgroundColor="#1B263B"
+                                    TextColor="White"
+                                    HeightRequest="40"
+                                    WidthRequest="350"
+                                    HorizontalOptions="FillAndExpand" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="Ason Date" TextColor="White" FontAttributes="Bold" />
+                            <DatePicker x:Name="AsonDatePicker"
+                                        BackgroundColor="#1B263B"
+                                        TextColor="White"
+                                        HeightRequest="40"
+                                        WidthRequest="350"
+                                        HorizontalOptions="FillAndExpand"
+                                        IsVisible="False" />    
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+
+                    <Button Text="Add Detail" BackgroundColor="RoyalBlue" 
+                            TextColor="White" Clicked="OnDetailClicked" 
+                            HeightRequest="45" FontAttributes="Bold" />
+                    
+                </VerticalStackLayout>
+            </Frame>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

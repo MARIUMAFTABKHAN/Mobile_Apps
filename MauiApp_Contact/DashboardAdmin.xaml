@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Contact.DashboardAdmin"
+             xmlns:local="clr-namespace:MauiApp_Contact">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#8FCCE1" Offset="0.0" />
+            <GradientStop Color="#1B90C1" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+    <Grid>
+
+        <Grid BackgroundColor="#1B90C1"
+            ColumnDefinitions="*,Auto"
+            HeightRequest="60"
+            VerticalOptions="Start"
+            Padding="15,0"
+            Grid.Row="0">
+
+            <Label Text="Executives Visiting Details"
+               FontSize="20"
+               TextColor="White"
+               VerticalOptions="Center" 
+               HorizontalOptions="Start"/>
+        </Grid>
+
+
+        <Grid x:Name="MainContent"
+              RowDefinitions="Auto,*"
+              Padding="10">
+
+            <!-- Top row: Toggle button -->
+            <Grid Grid.Row="0">
+                <Button Text="☰"
+                        FontSize="20"
+                        HorizontalOptions="End"
+                        Clicked="ToggleDrawer_Clicked" BackgroundColor="AliceBlue"/>
+            </Grid>
+            
+
+            <CollectionView x:Name="DetailCard"
+                             Grid.Row="1"
+                             Margin="15"
+                             ItemsSource="{Binding WeekData}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="15"
+                           Padding="10"
+                           Margin="0,10" HasShadow="True">
+                            <Frame.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="White" Offset="0.0" />
+                                    <GradientStop Color="#9DAAC8" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Frame.Background>
+                            <VerticalStackLayout>
+                            <Label Text="{Binding AgecnyClientname,StringFormat='Agency/Client : {0}'}" TextColor="Black" FontSize="14" FontAttributes="Bold"/>
+                            <Label Text="{Binding brandName,StringFormat='Brand : {0}'}" TextColor="Black" FontSize="14"/>
+                            <Label Text="{Binding visittime,StringFormat='Visiting Time: {0}'}" TextColor="Black" FontSize="14"/>
+                            <Label Text="{Binding visitdate, StringFormat='Visiting Date : {0:dd-MM-yyyy}'}" TextColor="Black" FontSize="14"/>
+                            <Label x:Name="ModeLabel"
+                                   Text="Mode"
+                                   TextColor="Black"
+                                   FontSize="14">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding mode}" Value="W">
+                                            <Setter Property="Text" Value="Mode: Web" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding mode}" Value="M">
+                                            <Setter Property="Text" Value="Mode: Mobile" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                            </Label>
+
+                                <Button Text="View Location"
+                                    FontSize="14"
+                                    Padding="5"
+                                    BackgroundColor="#2196F3"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ShowMapCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        </Grid>
+
+        <local:HomeDrawerView x:Name="DrawerView"
+                              WidthRequest="300"
+                              BackgroundColor="White"
+                              IsVisible="False"
+                              TranslationX="300"
+                              HorizontalOptions="End"
+                              ZIndex="1"/>
+
+        <!-- Popup Overlay -->
+        <Grid x:Name="MapPopupOverlay"
+              IsVisible="False"
+              BackgroundColor="#80000000"
+              HorizontalOptions="FillAndExpand"
+              VerticalOptions="FillAndExpand"
+              ZIndex="2">
+
+            <Frame BackgroundColor="White"
+           WidthRequest="300"
+           HeightRequest="400"
+           CornerRadius="10"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"
+           Padding="0">
+
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Close Button -->
+                    <Button Text="X"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="40"
+                    WidthRequest="40"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Clicked="CloseMapPopup_Clicked" />
+
+                    <!-- Google Map WebView -->
+                    <WebView x:Name="MapPopupWebView"
+                     Grid.Row="1"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill" />
+                </Grid>
+            </Frame>
+        </Grid>
+
+        
+    </Grid>
+
+</ContentPage>

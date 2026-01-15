@@ -1,0 +1,35 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiApp_Billing", "MauiApp_Billing.csproj", "{CADF209D-F18F-430A-BA77-34B2E4F86EFC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Debug|x64.ActiveCfg = Debug|x64
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Debug|x64.Build.0 = Debug|x64
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Debug|x64.Deploy.0 = Debug|x64
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Release|x64.ActiveCfg = Release|x64
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Release|x64.Build.0 = Release|x64
+		{CADF209D-F18F-430A-BA77-34B2E4F86EFC}.Release|x64.Deploy.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D3E716CF-D757-4F8D-BC87-6756F70D293A}
+	EndGlobalSection
+EndGlobal

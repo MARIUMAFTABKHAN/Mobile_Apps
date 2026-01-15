@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Contact.HomeDrawerView"
+             NavigationPage.HasNavigationBar="False">
+    <ContentView.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="2,0">
+            <GradientStop Color="White" Offset="0.0" />
+            <GradientStop Color="#1B90C1" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentView.Background>
+
+    <AbsoluteLayout VerticalOptions="FillAndExpand" HorizontalOptions="Start" WidthRequest="300"> 
+
+        <!-- Content Layout -->
+        <VerticalStackLayout  Padding="20,20,10,10" Spacing="20"  AbsoluteLayout.LayoutBounds="0,0,1,1"
+                         AbsoluteLayout.LayoutFlags="All"
+                         ZIndex="1">
+
+            <Button Text="☰"
+            FontSize="22"
+            TextColor="Black"
+            BackgroundColor="Transparent"
+            HorizontalOptions="End"
+            Clicked="OnToggleClicked" />
+            
+            <!-- Title -->
+            <Label Text="Contact Reporting"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="Black"
+               HorizontalOptions="Start" />
+
+            <!-- Menu Items -->
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Each Menu Option -->
+                <Frame BackgroundColor="#6252A3"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRevenueReportTapped" />
+                    </Frame.GestureRecognizers>
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#1B90C1" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="contact.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Revenue Report" TextColor="Black" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+                <Frame BackgroundColor="#6252A3"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnExeListTapped" />
+                    </Frame.GestureRecognizers>
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#1B90C1" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="contact.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Visiting Executive List" TextColor="Black" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+                <Frame BackgroundColor="#6252A3"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnContactReportTapped" />
+                    </Frame.GestureRecognizers>
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#1B90C1" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="contact.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Contact" TextColor="Black" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!--<Frame BackgroundColor="#6252A3"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                    --><!--<Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnClientTapped" />
+                    </Frame.GestureRecognizers>--><!--
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#1B90C1" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="verification.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Client" TextColor="Black" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="#6252A3"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                    --><!--<Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAgencyReportTapped" />
+                    </Frame.GestureRecognizers>--><!--
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#1B90C1" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="client.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Agency" TextColor="Black" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                --><!-- Help --><!--
+                <Frame BackgroundColor="#6252A3"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                    --><!--<Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBrandReportTapped" />
+                    </Frame.GestureRecognizers>--><!--
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#1B90C1" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="agency.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Brand" TextColor="Black" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>-->
+
+                <!-- Offers --><!--
+                <Frame BackgroundColor="#6252A3"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#1B90C1" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="brand.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Brand" TextColor="Black" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>-->
+
+                <Button Text="Logout"
+        FontSize="18"
+        TextColor="White"
+        BackgroundColor="#D9534F"
+        CornerRadius="10"
+        Padding="10"
+        Clicked="OnLogoutClicked"
+        HorizontalOptions="Fill"
+        VerticalOptions="EndAndExpand" />
+                
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+
+        <!-- Logout Button -->
+
+
+        <!-- LOADER OVERLAY -->
+        <AbsoluteLayout x:Name="LoaderOverlay"
+                IsVisible="False"
+                AbsoluteLayout.LayoutBounds="0,0,1,1"
+                AbsoluteLayout.LayoutFlags="All"
+                BackgroundColor="#80000000"
+                ZIndex="999">
+
+            <ActivityIndicator IsRunning="True"
+                       Color="White"
+                       WidthRequest="50"
+                       HeightRequest="50"
+                       AbsoluteLayout.LayoutBounds="0.5,0.5,-1,-1"
+                       AbsoluteLayout.LayoutFlags="PositionProportional"/>
+        </AbsoluteLayout>
+
+
+
+    </AbsoluteLayout>
+</ContentView>

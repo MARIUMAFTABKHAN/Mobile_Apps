@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp_Billing"
+    x:Class="MauiApp_Billing.LoginPage"
+    BackgroundColor="White"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+
+        <!-- Background Layer -->
+        <Grid RowDefinitions="Auto,*">
+            <!-- Top white background with circle overlay -->
+            <Grid HeightRequest="300" BackgroundColor="White">
+                <Ellipse
+                    Fill="RoyalBlue"
+                    WidthRequest="300"
+                    HeightRequest="300"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Start"
+                    Margin="-150,-150,0,0" />
+
+                <Label Text="Log In"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Margin="30,50,0,0" 
+                       HorizontalOptions="Start"
+                        VerticalOptions="Start"
+                        Grid.Row="0"/>
+                
+                <Image Source="logo.png"
+                       HeightRequest="250"
+                       WidthRequest="250"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="End"
+                       Margin="0,-20,0,0"
+                       Grid.Row="1" />
+
+            </Grid>
+
+            
+            
+            <!-- Form Content -->
+            <Grid Grid.Row="1"
+                  Padding="50"
+                  BackgroundColor="#0D1B2A"
+                  RowSpacing="40">
+
+                <Image Source="logo.png"
+                       HeightRequest="250"
+                       WidthRequest="250"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+                
+                <VerticalStackLayout VerticalOptions="Center" Spacing="20">
+
+                    <Label Text="User Name"
+                           TextColor="White"
+                           FontAttributes="Bold" />
+                    <Frame CornerRadius="8"
+                           BackgroundColor="#1B263B"
+                           Padding="10"
+                           HasShadow="False">
+                        <Entry x:Name="UsernameEntry"
+                               Placeholder="Type here..."
+                               BackgroundColor="Transparent"
+                               TextColor="White"
+                               PlaceholderColor="LightGray"
+                               
+                               HeightRequest="40" />
+                    </Frame>
+
+                    <Label 
+                        Text="Password"
+                           TextColor="White"
+                           FontAttributes="Bold" />
+                    <Frame CornerRadius="8"
+                           BackgroundColor="#1B263B"
+                           Padding="10"
+                           HasShadow="False">
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="Type here..."
+                               IsPassword="True"
+                               BackgroundColor="Transparent"
+                               TextColor="White"
+                               PlaceholderColor="LightGray"
+                               HeightRequest="40" />
+                    </Frame>
+
+                    <Button Text="Log In"
+                            Clicked="Button_Clicked"
+                            BackgroundColor="#3B82F6"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="45"
+                            FontAttributes="Bold" />
+
+                    <!-- Loading Spinner -->
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                                           IsRunning="False"
+                                           IsVisible="False"
+                                           Color="#4CAF50" />
+
+                    <!-- Message Label -->
+                    <Label x:Name="MessageLabel"
+                               FontSize="12"
+                               TextColor="Red"
+                               HorizontalOptions="Center"
+                               IsVisible="False" />
+
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

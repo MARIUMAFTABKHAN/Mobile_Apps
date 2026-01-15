@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Contact.RevenueDashobardPage"
+             xmlns:local="clr-namespace:MauiApp_Contact">
+    
+    
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#8FCCE1" Offset="0.0" />
+            <GradientStop Color="#1B90C1" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid BackgroundColor="#1B90C1"
+                ColumnDefinitions="*,Auto"
+                HeightRequest="60"
+                VerticalOptions="Start"
+                Padding="15,0"
+                Grid.Row="0">
+
+            <Label Text="Revenue"
+                   FontSize="20"
+                   TextColor="White"
+                   VerticalOptions="Center" 
+                   HorizontalOptions="Start"/>
+        </Grid>
+
+
+        <Grid x:Name="MainContent"
+              RowDefinitions="Auto,*"
+              Padding="10">
+
+            <!-- Top row: Toggle button -->
+            <Grid Grid.Row="0">
+                <Button Text="☰"
+                FontSize="20"
+                HorizontalOptions="End"
+                Clicked="ToggleDrawer_Clicked" BackgroundColor="AliceBlue"/>
+            </Grid>
+
+            <!--<ScrollView Grid.Row="1">
+                <StackLayout Padding="5" HeightRequest="600">
+                    --><!-- Chart --><!--
+                    <WebView x:Name="chartWebView" HeightRequest="300" WidthRequest="350" />
+
+                    <Label Text="Revenue Summary by Date"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           Margin="0,10,0,10"
+                           TextColor="White"/>
+
+                    --><!-- Table --><!--
+                    <CollectionView x:Name="tableView">
+                        <CollectionView.Header>
+                            <Grid ColumnDefinitions="*,*,*,*"
+                                    Padding="5"
+                                    BackgroundColor="#0D1B2A">
+                                <Label Text="Date" FontAttributes="Bold" TextColor="White"/>
+                                <Label Text="Express" FontAttributes="Bold" Grid.Column="1" TextColor="White"/>
+                                <Label Text="Sindh Exp" FontAttributes="Bold" Grid.Column="2" TextColor="White"/>
+                                <Label Text="Exp Tribune" FontAttributes="Bold" Grid.Column="3" TextColor="White"/>
+                            </Grid>
+                        </CollectionView.Header>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="90,80,80,80" Padding="0" RowSpacing="0">
+                                    <Frame BorderColor="White" Padding="6" Margin="0" HasShadow="False" BackgroundColor="#0D1B2A">
+                                        <Label Text="{Binding publication_Date, StringFormat='{}{0:yyyy-MM-dd}'}" TextColor="White" FontSize="12"/>
+                                    </Frame>
+                                    --><!--<Label Text="{Binding publication_Date, StringFormat='{}{0:yyyy-MM-dd}'}" TextColor="White"/>--><!--
+                                    <Frame Grid.Column="1" BorderColor="White" Padding="6" Margin="0" HasShadow="False" BackgroundColor="LightGray">
+                                        <Label Text="{Binding exp}" TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+                                    </Frame>
+                                    --><!--<Label Text="{Binding exp}" Grid.Column="1" TextColor="White"/>--><!--
+                                    <Frame Grid.Column="2" BorderColor="White" Padding="6" Margin="0" HasShadow="False" BackgroundColor="PaleVioletRed">
+                                        <Label Text="{Binding se}" TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+                                    </Frame>
+                                    --><!--<Label Text="{Binding se}" Grid.Column="2" TextColor="White"/>--><!--
+                                    <Frame Grid.Column="3" BorderColor="White" Padding="5" Margin="0" HasShadow="False" BackgroundColor="CornflowerBlue">
+                                        <Label Text="{Binding et}" TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+                                    </Frame>
+                                    --><!--<Label Text="{Binding et}" Grid.Column="3" TextColor="White"/>--><!--
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </ScrollView>-->
+
+            <!-- Chart + Table Area -->
+            <Grid Grid.Row="1" Padding="0" RowDefinitions="Auto,*">
+
+                <!-- Chart and Title -->
+                <StackLayout Grid.Row="0" Spacing="10">
+                    <WebView x:Name="chartWebView" HeightRequest="300" WidthRequest="350" />
+                    <Label Text="Revenue Summary by Date"
+               FontAttributes="Bold"
+               FontSize="14"
+               Margin="0,10,0,10"
+               TextColor="White"/>
+                </StackLayout>
+
+                <!-- Scrollable Table (NO ScrollView!) -->
+                <CollectionView Grid.Row="1"
+                    x:Name="tableView"
+                    ItemsLayout="VerticalList"
+                    VerticalOptions="FillAndExpand"
+                    Margin="0,5,0,0">
+                    <CollectionView.Header>
+                        <Grid ColumnDefinitions="*,*,*,*"
+                  Padding="5"
+                  BackgroundColor="#0D1B2A">
+                            <Label Text="Date" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Express" FontAttributes="Bold" Grid.Column="1" TextColor="White"/>
+                            <Label Text="Sindh Exp" FontAttributes="Bold" Grid.Column="2" TextColor="White"/>
+                            <Label Text="Exp Tribune" FontAttributes="Bold" Grid.Column="3" TextColor="White"/>
+                        </Grid>
+                    </CollectionView.Header>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="90,80,80,80" Padding="0" RowSpacing="0">
+                                <Frame BorderColor="White" Padding="6" Margin="0" HasShadow="False" BackgroundColor="#0D1B2A">
+                                    <Label Text="{Binding publication_Date, StringFormat='{}{0:yyyy-MM-dd}'}" TextColor="White" FontSize="12"/>
+                                </Frame>
+                                <Frame Grid.Column="1" BorderColor="White" Padding="6" Margin="0" HasShadow="False" BackgroundColor="LightGray">
+                                    <Label Text="{Binding exp}" TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+                                </Frame>
+                                <Frame Grid.Column="2" BorderColor="White" Padding="6" Margin="0" HasShadow="False" BackgroundColor="PaleVioletRed">
+                                    <Label Text="{Binding se}" TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+                                </Frame>
+                                <Frame Grid.Column="3" BorderColor="White" Padding="5" Margin="0" HasShadow="False" BackgroundColor="CornflowerBlue">
+                                    <Label Text="{Binding et}" TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+                                </Frame>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+
+        </Grid>
+
+        <!-- PROCESSING OVERLAY WITH FAKE BLUR -->
+        <AbsoluteLayout x:Name="LoadingOverlay"
+                IsVisible="False"
+                AbsoluteLayout.LayoutBounds="0,0,1,1"
+                AbsoluteLayout.LayoutFlags="All"
+                Grid.RowSpan="3"
+                ZIndex="1000">
+
+            <!-- Dark translucent background to simulate blur -->
+            <BoxView Color="#AAFFFFFF"
+             AbsoluteLayout.LayoutBounds="0,0,1,1"
+             AbsoluteLayout.LayoutFlags="All" />
+
+            <!-- Loader centered on the page -->
+            <Frame AbsoluteLayout.LayoutBounds="0.5,0.5,-1,-1"
+           AbsoluteLayout.LayoutFlags="PositionProportional"
+           BackgroundColor="White"
+           CornerRadius="12"
+           Padding="20"
+           HasShadow="True">
+
+                <StackLayout Spacing="10"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center">
+
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="True"
+                               Color="DarkBlue"
+                               WidthRequest="40"
+                               HeightRequest="40" />
+
+                    <Label Text="Processing..."
+                   FontSize="16"
+                   TextColor="Black"
+                   HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+        </AbsoluteLayout>
+
+        <AbsoluteLayout AbsoluteLayout.LayoutBounds="0,0,1,1"
+                AbsoluteLayout.LayoutFlags="All"
+                ZIndex="1001">
+
+            <local:HomeDrawerView x:Name="DrawerView"
+                          BackgroundColor="White"
+                          WidthRequest="300"
+                          IsVisible="False"
+                          TranslationX="300" 
+                          AbsoluteLayout.LayoutBounds="1,0,AutoSize,1"
+                          AbsoluteLayout.LayoutFlags="PositionProportional,HeightProportional"
+                          HorizontalOptions="End"
+                          VerticalOptions="FillAndExpand"/>
+        </AbsoluteLayout>
+
+
+
+    </Grid>
+</ContentPage>

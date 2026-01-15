@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Contact.ContactPage"
+             xmlns:local="clr-namespace:MauiApp_Contact">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#8FCCE1" Offset="0.0" />
+            <GradientStop Color="#1B90C1" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+
+    <AbsoluteLayout>
+        <!-- Header + Main content -->
+        <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
+          AbsoluteLayout.LayoutFlags="All"
+          RowDefinitions="Auto,*">
+
+            <Grid BackgroundColor="#1B90C1"
+                ColumnDefinitions="*,Auto"
+                HeightRequest="60"
+                VerticalOptions="Start"
+                Padding="15,0"
+                Grid.Row="0">
+
+                <Label Text="Executives Visiting Details"
+                   FontSize="20"
+                   TextColor="White"
+                   VerticalOptions="Center" 
+                   HorizontalOptions="Start"/>
+
+                <Button Text="☰"
+                    FontSize="20"
+                    BackgroundColor="AliceBlue"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Clicked="ToggleDrawer_Clicked"
+                    Grid.Column="1" />
+
+
+            </Grid>
+
+            <Grid x:Name="MainContent"
+                    Grid.Row="1"
+                    Padding="10" >
+
+
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout Padding="5" Spacing="10">
+                        <!-- White Curved Login Card -->
+                        <Frame CornerRadius="40"
+                                 BackgroundColor="White"
+                                 Margin="2"
+                                 Padding="10"
+                                 HasShadow="True">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <HorizontalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                                    <Label Text="Select Type :" VerticalOptions="Center" TextColor="Black" FontSize="15" FontAttributes="Bold"/>
+                                    <RadioButton Content="Agency"
+                                                 GroupName="UserTypeGroup"
+                                                 Value="Agency"
+                                                 IsChecked="True"  TextColor="Black" 
+                                                 CheckedChanged="OnUserTypeChanged"/>
+                                    <!-- default selected -->
+                                    <RadioButton Content="Client"
+                                                 GroupName="UserTypeGroup"
+                                                 Value="Client" TextColor="Black" BorderColor="Black" 
+                                                 CheckedChanged="OnUserTypeChanged"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Main Category : " TextColor="Black" FontAttributes="Bold" />
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <Picker x:Name="MainCat"
+                                                 TextColor="Black"
+                                                 Title="Select Main Category"
+                                                 BackgroundColor="Transparent"
+                                                 HorizontalOptions="FillAndExpand"
+                                                 SelectedIndexChanged="MainCat_SelectedIndexChanged"/>
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                                <Label Text="Sub Category" TextColor="Black" FontAttributes="Bold" />
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <Picker x:Name="SubCat"
+                                                 TextColor="Black"
+                                                 Title="Select Sub Category"
+                                                 BackgroundColor="Transparent"
+                                                 HorizontalOptions="FillAndExpand"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <StackLayout x:Name="ClientEntrySection" IsVisible="False">
+                                    <Label Text="Client :" TextColor="Black" FontAttributes="Bold"/>
+                                    <Border Stroke="DarkGray"
+                                             StrokeThickness="2"
+                                             BackgroundColor="Transparent"
+                                             StrokeShape="RoundRectangle 8"
+                                             HeightRequest="50"
+                                             HorizontalOptions="FillAndExpand">
+                                        <VerticalStackLayout>
+                                            <VerticalStackLayout.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                    <GradientStop Color="White" Offset="0.0" />
+                                                    <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                                </LinearGradientBrush>
+                                            </VerticalStackLayout.Background>
+                                            <SearchBar x:Name="ClientEntry"
+                                                         Placeholder="Type client name here..."
+                                                         TextColor="Black"
+                                                         PlaceholderColor="Black"
+                                                         HeightRequest="50" 
+                                                         WidthRequest="300"
+                                                         HorizontalOptions="FillAndExpand"
+                                                         TextChanged="OnClientTextChanged"  />
+
+                                        </VerticalStackLayout>
+                                    </Border>
+                                    <CollectionView x:Name="ClientSuggestions"
+                                                     IsVisible="False"
+                                                     HeightRequest="200"
+                                                     SelectionMode="Single"
+                                                     HorizontalOptions="FillAndExpand"
+                                                     BackgroundColor="White"
+                                                     SelectionChanged="ClientSuggestions_SelectionChanged">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Padding="10">
+                                                    <Label Text="{Binding ClientName}" TextColor="Black" Padding="10"/>
+                                                </Grid>
+
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </StackLayout>
+
+                                <StackLayout x:Name="AgencyEntrySection" IsVisible="True">
+                                    <Label Text="Agency :" TextColor="Black" FontAttributes="Bold"/>
+                                    <Border Stroke="DarkGray"
+                                             StrokeThickness="2"
+                                             BackgroundColor="Transparent"
+                                             StrokeShape="RoundRectangle 8"
+                                             HeightRequest="50"
+                                             HorizontalOptions="FillAndExpand">
+
+                                        <VerticalStackLayout>
+                                            <VerticalStackLayout.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                    <GradientStop Color="White" Offset="0.0" />
+                                                    <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                                </LinearGradientBrush>
+                                            </VerticalStackLayout.Background>
+                                            <SearchBar x:Name="AgencyEntry"
+                                                         Placeholder="Type Agency name here..."
+                                                         TextColor="Black"
+                                                         PlaceholderColor="Black"
+                                                         HeightRequest="40" 
+                                                         WidthRequest="300"
+                                                         HorizontalOptions="FillAndExpand" 
+                                                         TextChanged="OnAgencyTextChanged" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                    <CollectionView x:Name="AgencySuggestions" 
+                                                     IsVisible="False" HeightRequest="200" 
+                                                     SelectionMode="Single" 
+                                                     SelectionChanged="AgencySuggestions_SelectionChanged" 
+                                                     BackgroundColor="White"
+                                                     HorizontalOptions="FillAndExpand">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Padding="10">
+                                                    <Label Text="{Binding AgencyName}" TextColor="Black" Padding="10"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </StackLayout>
+
+
+                                <Label Text="Brand :" TextColor="Black" FontAttributes="Bold"/>
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <SearchBar x:Name="BrandEntry"
+                                                     Placeholder="Type Brand name here..."
+                                                     TextColor="Black"
+                                                     PlaceholderColor="Black"
+                                                     HeightRequest="40" 
+                                                     WidthRequest="300"
+                                                     HorizontalOptions="FillAndExpand" 
+                                                     TextChanged="OnBrandTextChanged" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <CollectionView x:Name="BrandSuggestions" 
+                                                 IsVisible="False" HeightRequest="200" 
+                                                 SelectionMode="Single" 
+                                                 SelectionChanged="BrandSuggestions_SelectionChanged" 
+                                                 BackgroundColor="White"
+                                                 HorizontalOptions="FillAndExpand">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Padding="10">
+                                                <Label Text="{Binding BrandName}" TextColor="Black" Padding="10"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+
+                                <Label Text="   Meeting"
+                                         FontSize="20"
+                                         FontAttributes="Bold"
+                                         TextColor="Black"
+                                         WidthRequest="300"
+                                         HorizontalOptions="Center" BackgroundColor="#1B90C1" />
+
+                                <Label Text="Visit Date :" TextColor="Black" FontAttributes="Bold"/>
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <DatePicker x:Name="VisitDatePicker"
+                                                     TextColor="Black"
+                                                     HeightRequest="40"
+                                                     WidthRequest="280"
+                                                     HorizontalOptions="FillAndExpand" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Label Text="Visit Time :" TextColor="Black" FontAttributes="Bold"/>
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <TimePicker x:Name="VisitTime"
+                                                     TextColor="Black"
+                                                     HeightRequest="40"
+                                                     WidthRequest="280"
+                                                     HorizontalOptions="FillAndExpand" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Label Text="Minutes of Meetings :" TextColor="Black" FontAttributes="Bold"/>
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="220"
+                                         HorizontalOptions="FillAndExpand">
+
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+
+                                        <Editor x:Name="MeetingNotes"
+                                                 Placeholder="Enter meeting notes..."
+                                                 AutoSize="TextChanges"
+                                                 HeightRequest="180"
+                                                 PlaceholderColor="Gray"
+                                                 FontSize="14"
+                                                 TextColor="Black"
+                                                 HorizontalOptions="FillAndExpand" 
+                                                 VerticalOptions="FillAndExpand" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- PR Visit Checkbox -->
+                                <HorizontalStackLayout Spacing="10"
+                                                         Margin="0,10,0,0"
+                                                         VerticalOptions="Center"
+                                                         HorizontalOptions="Start">
+                                    <Label Text="PR Visit :" 
+                                             TextColor="Black" 
+                                             FontAttributes="Bold"
+                                             VerticalOptions="Center" />
+                                    <CheckBox x:Name="IsPRCheckBox"
+                                                 Color="Black"
+                                                 VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Spacing="1"
+                                                         Margin="0,10,0,0"
+                                                         VerticalOptions="Center"
+                                                         HorizontalOptions="Start">
+                                    <Label Text="No ono was available/ New Executive:" 
+                                             TextColor="Black" 
+                                             FontAttributes="Bold"
+                                             VerticalOptions="Center" />
+                                    <CheckBox x:Name="IsNewExeCheckBox"
+                                                 Color="Black"
+                                                 VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                                <Label Text="New Executive Name :" TextColor="Black" FontAttributes="Bold"/>
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <Editor x:Name="newexename"
+                                                 Placeholder="  New Executive Name here..."
+                                                 TextColor="Black"
+                                                 AutoSize="TextChanges"
+                                                 HeightRequest="40"
+                                                 WidthRequest="250"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Label Text="   Follow Up"
+                                         FontSize="20"
+                                         FontAttributes="Bold"
+                                         TextColor="Black"
+                                         WidthRequest="300"
+                                         HorizontalOptions="Center" BackgroundColor="#1B90C1" />
+
+                                <HorizontalStackLayout Spacing="0" HorizontalOptions="FillAndExpand">
+                                    <Label Text="Follow Up Visit To ?" VerticalOptions="Center" TextColor="Black" FontSize="15" FontAttributes="Bold"/>
+                                    <RadioButton Content="Agency"
+                                                 GroupName="UserFollowGroup"
+                                                 Value="Agency"
+                                                 IsChecked="True"  TextColor="Black" 
+                                                 CheckedChanged="OnUserFollowChanged"/>
+                                    <!-- default selected -->
+                                    <RadioButton Content="Client"
+                                                 GroupName="UserFollowGroup"
+                                                 Value="Client" TextColor="Black" BorderColor="Black" 
+                                                 CheckedChanged="OnUserFollowChanged"/>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Spacing="0" HorizontalOptions="FillAndExpand">
+                                    <Label Text="Follow Up Mode :" VerticalOptions="Center" 
+                                           TextColor="Black" FontSize="15" 
+                                           FontAttributes="Bold" Margin="0,10,0,0" />
+                                    <VerticalStackLayout Spacing="10" Padding="10,0">
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <RadioButton GroupName="UserModeGroup"
+                                                         Content="Visit"
+                                                         Value="Visit"
+                                                         IsChecked="True"
+                                                         TextColor="Black" 
+                                                         CheckedChanged="OnUserModeChanged"/>
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <RadioButton GroupName="UserModeGroup"
+                                                         Content="Call"
+                                                         Value="Call"
+                                                         TextColor="Black" CheckedChanged="OnUserModeChanged"/>
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <RadioButton GroupName="UserModeGroup"
+                                                         Content="No Follow Up"
+                                                         Value="NoFollowUp"
+                                                         TextColor="Black" CheckedChanged="OnUserModeChanged"/>
+                                        </HorizontalStackLayout>
+
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Next Visit Date :" TextColor="Black" FontAttributes="Bold"/>
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <DatePicker x:Name="NextvisitDatePicker"
+                                                     TextColor="Black"
+                                                     HeightRequest="40"
+                                                     WidthRequest="280"
+                                                     HorizontalOptions="FillAndExpand" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Label Text=" Next Visit Time :" TextColor="Black" FontAttributes="Bold"/>
+                                <Border Stroke="DarkGray"
+                                         StrokeThickness="2"
+                                         BackgroundColor="Transparent"
+                                         StrokeShape="RoundRectangle 8"
+                                         HeightRequest="50"
+                                         HorizontalOptions="FillAndExpand">
+
+                                    <VerticalStackLayout>
+                                        <VerticalStackLayout.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="White" Offset="0.0" />
+                                                <GradientStop Color="#8FCCE1" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </VerticalStackLayout.Background>
+                                        <TimePicker x:Name="NextVisitTime"
+                                                     TextColor="Black"
+                                                     HeightRequest="40"
+                                                     WidthRequest="280"
+                                                     HorizontalOptions="FillAndExpand" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Login Button -->
+                                <Button Text="SAVE"
+                                         BackgroundColor="#1B90C1"
+                                         TextColor="Black"
+                                         FontAttributes="Bold"
+                                         CornerRadius="12"
+                                         HeightRequest="45"
+                                         Clicked="OnSaveClicked" />
+
+                                <!-- Loading + Message -->
+                                
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+            </Grid>
+
+        </Grid>
+
+        <!-- PROCESSING OVERLAY WITH FAKE BLUR -->
+        <AbsoluteLayout x:Name="LoadingOverlay"
+                IsVisible="False"
+                AbsoluteLayout.LayoutBounds="0,0,1,1"
+                AbsoluteLayout.LayoutFlags="All"
+                ZIndex="1000">
+
+            <!-- Dark translucent background to simulate blur -->
+            <BoxView Color="#AAFFFFFF"
+             AbsoluteLayout.LayoutBounds="0,0,1,1"
+             AbsoluteLayout.LayoutFlags="All" />
+
+            <!-- Loader centered on the page -->
+            <Frame AbsoluteLayout.LayoutBounds="0.5,0.5,-1,-1"
+           AbsoluteLayout.LayoutFlags="PositionProportional"
+           BackgroundColor="White"
+           CornerRadius="12"
+           Padding="20"
+           HasShadow="True">
+
+                <StackLayout Spacing="10"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center">
+
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="True"
+                               Color="DarkBlue"
+                               WidthRequest="40"
+                               HeightRequest="40" />
+
+                    <Label Text="Processing..."
+                   FontSize="16"
+                   TextColor="Black"
+                   HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+        </AbsoluteLayout>
+
+
+
+        <!-- Drawer View on top of all -->
+        <local:HomeDrawerView x:Name="DrawerView"
+                                AbsoluteLayout.LayoutBounds="1,0,300,1"
+                                AbsoluteLayout.LayoutFlags="PositionProportional,HeightProportional"
+                                TranslationX="300"
+                                IsVisible="False"
+                                ZIndex="2000"
+                                BackgroundColor="White"/>
+    </AbsoluteLayout>
+</ContentPage>

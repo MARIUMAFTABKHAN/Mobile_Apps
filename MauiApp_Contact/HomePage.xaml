@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Contact.HomePage"
+             BackgroundColor="Transparent"
+             NavigationPage.HasNavigationBar="False">
+    
+    <Grid BackgroundColor="LightBlue">
+
+        <!-- Background Image -->
+        <Image Source="back.jpg"
+               Aspect="AspectFill"
+               Opacity="0.80"
+               ZIndex="0" />
+
+        <!-- Gradient Overlay (optional) -->
+        <BoxView HorizontalOptions="End"
+                 WidthRequest="60"
+                 ZIndex="1">
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#D96D9F" Offset="0.0"/>
+                    <!-- Bright pink -->
+                    <GradientStop Color="#9C27B0" Offset="0.5"/>
+                    <!-- Purple -->
+                    <GradientStop Color="#EEAD7D" Offset="1.0"/>
+                    <!-- Orange -->
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- Content Layout -->
+        <VerticalStackLayout  Padding="0,80,60,20" Spacing="20" ZIndex="2">
+
+            <!-- Title -->
+            <Label Text="Contact Management System"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <!-- Menu Items -->
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Each Menu Option -->
+                <Frame BackgroundColor="#6252A3"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="False">
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="contact.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Contact Report" TextColor="White" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="#6252A3"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="False">
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="verification.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Verification Report" TextColor="White" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="#6252A3"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="False">
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="client.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Client" TextColor="White" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!-- Help -->
+                <Frame BackgroundColor="#6252A3"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="False">
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="agency.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Agency" TextColor="White" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!-- Offers -->
+                <Frame BackgroundColor="#6252A3"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="False">
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="brand.png" WidthRequest="24" HeightRequest="24"/>
+                        <Label Text="Brand" TextColor="White" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

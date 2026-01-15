@@ -1,0 +1,119 @@
+is_global = true
+build_property.TargetFramework = net8.0-windows10.0.19041.0
+build_property.TargetPlatformMinVersion = 10.0.17763.0
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 9A19103F-16F7-4668-BE54-9A1E7A4F7556
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = MauiApp_Billing
+build_property.ProjectDir = D:\APIandMobApp\MauiApp_Billing\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTAotOptimizerEnabled = true
+build_property.CsWinRTAotExportsEnabled = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptIn = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptOut = 
+build_property.CsWinRTCcwLookupTableGeneratorEnabled = true
+build_property.CsWinRTMergeReferencedActivationFactories = 
+build_property.CsWinRTAotWarningLevel = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/APIandMobApp/MauiApp_Billing/AdBookiingDetail.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.AdBookiingDetail.xaml
+build_metadata.AdditionalFiles.TargetPath = AdBookiingDetail.xaml
+build_metadata.AdditionalFiles.RelativePath = AdBookiingDetail.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/AdBooking.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.AdBooking.xaml
+build_metadata.AdditionalFiles.TargetPath = AdBooking.xaml
+build_metadata.AdditionalFiles.RelativePath = AdBooking.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/AdVerificationPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.AdVerificationPage.xaml
+build_metadata.AdditionalFiles.TargetPath = AdVerificationPage.xaml
+build_metadata.AdditionalFiles.RelativePath = AdVerificationPage.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/AgencyPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.AgencyPage.xaml
+build_metadata.AdditionalFiles.TargetPath = AgencyPage.xaml
+build_metadata.AdditionalFiles.RelativePath = AgencyPage.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/ClientPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.ClientPage.xaml
+build_metadata.AdditionalFiles.TargetPath = ClientPage.xaml
+build_metadata.AdditionalFiles.RelativePath = ClientPage.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/DashboardPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.DashboardPage.xaml
+build_metadata.AdditionalFiles.TargetPath = DashboardPage.xaml
+build_metadata.AdditionalFiles.RelativePath = DashboardPage.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/HeaderView.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.HeaderView.xaml
+build_metadata.AdditionalFiles.TargetPath = HeaderView.xaml
+build_metadata.AdditionalFiles.RelativePath = HeaderView.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/HomePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.HomePage.xaml
+build_metadata.AdditionalFiles.TargetPath = HomePage.xaml
+build_metadata.AdditionalFiles.RelativePath = HomePage.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/LoginPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.LoginPage.xaml
+build_metadata.AdditionalFiles.TargetPath = LoginPage.xaml
+build_metadata.AdditionalFiles.RelativePath = LoginPage.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/MainPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.MainPage.xaml
+build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
+build_metadata.AdditionalFiles.RelativePath = MainPage.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/Resources/Themes/DarkTheme.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.Resources.Themes.DarkTheme.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Themes\DarkTheme.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Themes\DarkTheme.xaml
+
+[D:/APIandMobApp/MauiApp_Billing/Resources/Themes/LightTheme.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = MauiApp_Billing.Resources.Themes.LightTheme.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Themes\LightTheme.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Themes\LightTheme.xaml

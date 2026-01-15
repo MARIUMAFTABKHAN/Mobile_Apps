@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp_Billing.AdBookiingDetail"
+             Title="AdBookiingDetail"
+             Background="#0D1B2A">
+    
+    <VerticalStackLayout Padding="15" Spacing="20">
+        <Label Text="Station" TextColor="White" FontAttributes="Bold" />
+        <Picker x:Name="BaseStation"
+                BackgroundColor="#1B263B"
+                TextColor="White"
+                HeightRequest="40"
+                WidthRequest="350"
+                HorizontalOptions="FillAndExpand" />
+
+        <Label Text="Page" TextColor="White" FontAttributes="Bold" />
+        <Picker x:Name="PagePicker" 
+                BackgroundColor="#1B263B"
+                TextColor="White"
+                HeightRequest="40"
+                WidthRequest="350"
+                HorizontalOptions="FillAndExpand" />
+
+        <Label Text="Position" TextColor="White" FontAttributes="Bold"/>
+        <Picker x:Name="PositionPicker" 
+                BackgroundColor="#1B263B"
+                TextColor="White"
+                HeightRequest="40"
+                WidthRequest="350"
+                HorizontalOptions="FillAndExpand" />
+
+        <Button Text="Select" Clicked="OnSelectClicked" 
+                BackgroundColor="Red" TextColor="White" CornerRadius="10" HeightRequest="45" />
+
+        <!-- CollectionView to show selected records -->
+        <CollectionView x:Name="SelectionGrid"
+                    ItemsSource="{Binding SelectedDetails}"
+                    BackgroundColor="#1B263B"
+                        SelectionMode="None"
+                    HeightRequest="150">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#475569"
+                            StrokeThickness="1"
+                            Margin="0,1"
+                            Padding="8"
+                            BackgroundColor="#0F172A"
+                            StrokeShape="RoundRectangle 8"> 
+                        <Grid ColumnDefinitions="*,*,*,Auto"
+                              VerticalOptions="Center">
+                            
+                            <Label Text="{Binding Station}"
+                                   TextColor="White"
+                                   VerticalOptions="Center" />
+                            <Label Text="{Binding Page}"
+                                   Grid.Column="1"
+                                   TextColor="White"
+                                   VerticalOptions="Center" />
+                            <Label Text="{Binding Position}"
+                                   Grid.Column="2"
+                                   TextColor="White"
+                                   VerticalOptions="Center" />
+                            <Button Text="XX"
+                                    Grid.Column="3"
+                                    BackgroundColor="Red"
+                                    TextColor="White"
+                                    WidthRequest="30"
+                                    HeightRequest="30"
+                                    CornerRadius="15"
+                                    FontSize="6"
+                                    VerticalOptions="Center"
+                                    Clicked="OnRemoveClicked"
+                                    CommandParameter="{Binding}" /> 
+                        </Grid>
+                        
+                    </Border>
+                    
+                    <!--<Grid Padding="10" ColumnDefinitions="*,*,*,Auto">
+                        <Label Text="{Binding Station}" TextColor="White" />
+                        <Label Text="{Binding Page}" Grid.Column="1" TextColor="White" />
+                        <Label Text="{Binding Position}" Grid.Column="2" TextColor="White" />
+                        <Button Text="X"
+                            Grid.Column="3"
+                            BackgroundColor="DarkRed"
+                            TextColor="White"
+                            Clicked="OnRemoveClicked"
+                            CommandParameter="{Binding}" />
+                    </Grid>-->
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Insert Ad"
+                Grid.Column="3"
+                BackgroundColor="#3B82F6"
+                TextColor="White"
+                HeightRequest="35"
+                CornerRadius="10"
+                FontAttributes="Bold" 
+                Clicked="OnInsertAdClicked"/>
+
+        <Button Text="Verification"
+        BackgroundColor="LightGreen"
+        TextColor="White"
+        CornerRadius="10"
+        HeightRequest="35"
+        FontAttributes="Bold"
+        Clicked="OnVerificationClicked" />
+        
+        <!--<Frame BackgroundColor="#1B263B" Padding="0" BorderColor="White">
+            <VerticalStackLayout Spacing="1">
+                <Label Text="Booking Summary" FontAttributes="Bold" TextColor="White" />
+                <Label Text="{Binding BookingSummary}" TextColor="White" FontSize="10" LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+        </Frame>-->
+        
+    </VerticalStackLayout>
+</ContentPage>

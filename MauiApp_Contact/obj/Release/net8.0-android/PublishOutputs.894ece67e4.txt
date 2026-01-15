@@ -1,0 +1,3 @@
+D:\APIandMobApp\ContactApp_Publish\com.mycompany.myapp-Signed.apk
+D:\APIandMobApp\ContactApp_Publish\com.mycompany.myapp.apk
+D:\APIandMobApp\ContactApp_Publish\_Microsoft.Android.Resource.Designer.dll

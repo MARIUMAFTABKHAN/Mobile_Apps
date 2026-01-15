@@ -1,0 +1,1 @@
+D:\APIandMobApp\MauiApp_Revenue\MauiApp_Revenue.csproj;x64
